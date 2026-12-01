@@ -1,5 +1,64 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Two Hearts Affine Cipher</title><style>*{margin:0;box-sizing:border-box}body{height:100vh;overflow:hidden;background:#160a05;font-family:system-ui,sans-serif;color:#ffe4ef}canvas{position:fixed;inset:0}.brand{position:fixed;left:18px;top:12px;font-weight:800;letter-spacing:3px;color:#fff;z-index:3}h1{position:fixed;top:44px;left:0;right:0;text-align:center;font-size:clamp(18px,3.2vw,30px);z-index:3;text-shadow:0 0 14px #ffb36b}#ui{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);width:min(620px,94%);background:#000a;border:1px solid #ffb36b;border-radius:14px;padding:12px;z-index:3}#ui input{width:100%;margin:4px 0;padding:8px;border-radius:8px;border:1px solid #ffb36b;background:#0008;color:#fff}#out{font-family:monospace;font-size:13px;white-space:pre-wrap;word-break:break-all;color:#ffb36b;max-height:30vh;overflow:auto}#hint{font-size:12px;color:#caa}.credit{position:fixed;left:18px;bottom:6px;font-size:11px;color:#a98;z-index:3}</style></head><body><div class=brand>AMER KARIM</div><h1>Two Hearts Affine Cipher</h1><canvas id=c></canvas><div id=ui><div id=hint>Write a message and a key "a,b". a must be coprime to 26 (1,3,5,7,9,11,15,17,19,21,23,25).</div><input id=i1 placeholder="Message"><input id=i2 placeholder="Key a,b (e.g. 5,8)" ><div id=out></div></div><div class=credit>A love-letter cipher with two secret numbers, a and b, and a key search that finds which a values are valid. Runs forever, state saved. Same algorithm as the Python/C++/Go/Java/JS code in the repo.</div>
-<script>
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Two Hearts Affine Cipher</title><style>*{margin:0;box-sizing:border-box}body{height:100vh;overflow:hidden;background:#160a05;font-family:system-ui,sans-serif;color:#ffe4ef}canvas{position:fixed;inset:0}.brand{position:fixed;left:18px;top:12px;font-weight:800;letter-spacing:3px;color:#fff;z-index:3}h1{position:fixed;top:44px;left:0;right:0;text-align:center;font-size:clamp(18px,3.2vw,30px);z-index:3;text-shadow:0 0 14px #ffb36b}#ui{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);width:min(620px,94%);background:#000a;border:1px solid #ffb36b;border-radius:14px;padding:12px;z-index:3}#ui input{width:100%;margin:4px 0;padding:8px;border-radius:8px;border:1px solid #ffb36b;background:#0008;color:#fff}#out{font-family:monospace;font-size:13px;white-space:pre-wrap;word-break:break-all;color:#ffb36b;max-height:30vh;overflow:auto}#hint{font-size:12px;color:#caa}.credit{position:fixed;left:18px;bottom:6px;font-size:11px;color:#a98;z-index:3}</style><style id=up>html{scroll-behavior:smooth}body{height:auto!important;overflow:auto!important;font-family:Tahoma,system-ui,sans-serif}
+body>h1{display:none}h1{position:static!important;margin:0}canvas{position:fixed;inset:0;z-index:0;opacity:.55}
+nav.top{position:sticky;top:0;z-index:5;display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:10px 18px;background:#000c;backdrop-filter:blur(6px);border-bottom:1px solid #ff9ac8}
+nav.top b{letter-spacing:3px;color:#fff}nav.top a{color:#ff9ac8;text-decoration:none;font-size:14px}nav.top button{margin-inline-start:auto;background:none;border:1px solid #ff9ac8;color:#ff9ac8;border-radius:8px;padding:3px 10px;cursor:pointer}
+.brand{display:none}main{position:relative;z-index:2;max-width:920px;margin:0 auto;padding:20px 16px 60px;direction:rtl;line-height:1.95}
+section{background:#000a;border:1px solid #ffffff22;border-radius:16px;padding:22px;margin:22px 0}
+section h2{color:#ff9ac8;margin-bottom:10px;font-size:22px}section h3{margin:14px 0 6px;color:#fff;font-size:17px}
+.hero{text-align:center;padding:50px 10px}.hero h1{font-size:clamp(26px,6vw,46px);text-shadow:0 0 18px #ff9ac8}.hero p{max-width:640px;margin:12px auto}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}.stats div{border:1px solid #ff9ac8;border-radius:12px;padding:8px 16px;text-align:center}.stats b{display:block;font-size:24px;color:#ff9ac8}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}td,th{border:1px solid #ffffff33;padding:6px 8px;text-align:center}th{color:#ff9ac8}
+details{border-top:1px solid #ffffff22;padding:8px 0}summary{cursor:pointer;color:#fff;font-weight:700}
+pre.code{direction:ltr;text-align:left;background:#000c;padding:12px;border-radius:10px;overflow:auto;font-size:12px;line-height:1.5;max-height:340px}
+#lab #ui{position:static!important;transform:none!important;width:100%!important;background:#0008}#lab{direction:ltr}
+.credit{position:static!important;text-align:center;padding:20px;color:#fff!important;font-size:13px!important;direction:ltr}.credit:before{content:"AMER KARIM \00b7  ";font-weight:800;letter-spacing:3px}
+body.light{background:#fff7fa!important;color:#222!important}body.light section{background:#fffe;color:#222}body.light h3,body.light summary,body.light nav.top b{color:#111}body.light nav.top{background:#fffd}</style></head><body><nav class=top><b>AMER KARIM</b><a href="#story">الفكرة</a><a href="#keys">ليه a محدودة؟</a><a href="#dec">إزاي بنفك؟</a><a href="#weak">نقطة الضعف</a><a href="#faq">أسئلة شائعة</a><a href="#lab">Lab</a><a href="#code">Code</a><button onclick="document.body.classList.toggle('light');localStorage.ak_theme=document.body.className">&#9788;</button></nav><main><section class=hero><h1>شفرة القلبين: المعادلة (a × x + b)</h1><p>شفرة أفين بتحوّل كل حرف بمعادلة بسيطة بمفتاحين a وb. الموقع بيدوّر لك على قيم a الصح، وبيفك الرسالة بالمعكوس الضربي.</p><div class=stats><div><b>12</b>قيمة صالحة لـ a</div><div><b>26</b>قيمة لـ b</div><div><b>312</b>مفتاح كلي</div></div></section><div class=brand>AMER KARIM</div><h1>Two Hearts Affine Cipher</h1><canvas id=c></canvas><div id=ui><div id=hint>Write a message and a key "a,b". a must be coprime to 26 (1,3,5,7,9,11,15,17,19,21,23,25).</div><input id=i1 placeholder="Message"><input id=i2 placeholder="Key a,b (e.g. 5,8)" ><div id=out></div></div><div class=credit>A love-letter cipher with two secret numbers, a and b, and a key search that finds which a values are valid. Runs forever, state saved. Same algorithm as the Python/C++/Go/Java/JS code in the repo.</div>
+<section id="story"><h2>الفكرة</h2><p>شفرة قيصر بتحرّك كل حرف نفس العدد. شفرة أفين خطوة أذكى: بتضرب الأول وبعدين بتجمع. المعادلة: E(x) = (a·x + b) mod 26 حيث x ترتيب الحرف من 0 لـ 25.</p></section><section id="keys"><h2>ليه a محدودة؟</h2><p>لازم a تكون أولية مع 26 (القاسم المشترك الأكبر = 1)، وإلا حرفين مختلفين هيطلعوا نفس الناتج ومش هنعرف نفك. الأعداد الصالحة هي:</p><table><tr><td>1</td><td>3</td><td>5</td><td>7</td><td>9</td><td>11</td></tr><tr><td>15</td><td>17</td><td>19</td><td>21</td><td>23</td><td>25</td></tr></table><p>وb أي رقم من 0 لـ 25، يعني 12 × 26 = 312 مفتاح.</p></section><section id="dec"><h2>إزاي بنفك؟</h2><p>بنحتاج المعكوس الضربي لـ a، يعني رقم a⁻¹ بحيث a·a⁻¹ ≡ 1 (mod 26). الفك: D(y) = a⁻¹·(y − b) mod 26.</p><table><tr><th>a</th><th>a⁻¹</th><th>تحقق</th></tr><tr><td>3</td><td>9</td><td>27 = 26 + 1</td></tr><tr><td>5</td><td>21</td><td>105 = 4×26 + 1</td></tr><tr><td>7</td><td>15</td><td>105 = 4×26 + 1</td></tr><tr><td>25</td><td>25</td><td>625 = 24×26 + 1</td></tr></table><p>الكود بيدوّر على المعكوس بتجربة الأرقام من 1 لـ 25.</p></section><section id="weak"><h2>نقطة الضعف</h2><p>312 مفتاح فقط، يعني تجربتهم كلهم سهلة. كمان تحليل تكرار الحروف بيكشفها بسرعة. عشان كده شفرة أفين لعبة تعليمية، وبتعلّمك الحساب المقياسي (modular arithmetic) اللي بيدخل في RSA.</p></section><section id="faq"><h2>أسئلة شائعة</h2><details><summary>لو دخلت a مش صالحة؟</summary><p>الموقع بيقولك إنها مش صالحة بدل ما يطلّع نتيجة غلط.</p></details></section><section id=lab><h2>Lab</h2><div id=labhost></div></section><section id=code><h2>Code in 5 languages</h2><p>The same algorithm is in <code>code/</code> as Python, C++, Go, Java and JavaScript. A GitHub Action runs all five and checks that the output is identical.</p><pre class=code># Two Hearts Affine Cipher. Author: Amer Karim
+def gcd(a: int, b: int) -&gt; int:
+    while b &gt; 0:
+        t = a % b
+        a = b
+        b = t
+    return a
+
+def inv(a: int) -&gt; int:
+    for i in range(1, 26):
+        if (a * i) % 26 == 1:
+            return i
+    return 0
+
+def aff(t: str, a: int, b: int, dec: int) -&gt; str:
+    o = &quot;&quot;
+    ia = inv(a)
+    for i in range(len(t)):
+        c = ord(t[i])
+        if c &gt;= 65 and c &lt;= 90:
+            x = c - 65
+            if dec == 0:
+                x = (a * x + b) % 26
+            else:
+                x = (ia * (x + 26 - b)) % 26
+            o = o + chr(x + 65)
+        else:
+            o = o + chr(c)
+    return o
+
+def main():
+    m = &quot;EVERY DAY WITH YOU IS MY FAVOURITE DAY&quot;
+    e = aff(m, 5, 8, 0)
+    print(e)
+    print(aff(e, 5, 8, 1))
+    k = &quot;&quot;
+    for a in range(1, 26):
+        if gcd(a, 26) == 1:
+            k = k + str(a) + &quot; &quot;
+    print(&quot;valid a: &quot; + k)
+
+main()
+</pre></section><section id=out2><h2>Verified output</h2><p>Output of <code>python3 code/algo.py</code>. The C++, Go, Java and JavaScript versions print exactly the same text, and the GitHub Action checks that on every push.</p><pre class=code>CJCPY XIY OWZR YAE WU QY HIJAEPWZC XIY
+EVERY DAY WITH YOU IS MY FAVOURITE DAY
+valid a: 1 3 5 7 9 11 15 17 19 21 23 25 
+</pre></section></main><script>
 function gcd(a, b) {
   while ((b > 0)) {
     let t = (a%b);
@@ -52,4 +111,4 @@ document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(!pau
 function F(){if(paused)return;T++;try{frame()}catch(e){}requestAnimationFrame(F)}
 if(Q.get('warm'))for(let i=0;i<+Q.get('warm');i++){T++;try{frame()}catch(e){}}
 F();
-</script></body></html>
+var u=document.getElementById('ui');if(u)document.getElementById('labhost').appendChild(u);if((localStorage.ak_theme||'').indexOf('light')>=0)document.body.classList.add('light');</script></body></html>
